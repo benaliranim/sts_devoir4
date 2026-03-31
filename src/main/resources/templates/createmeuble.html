@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Créer un Meuble</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
+</head>
+<body>
+<div th:replace="template"></div>
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">Ajouter un Meuble</div>
+        <div class="card-body">
+            <p th:text="${msg}" class="text-success"></p>
+            <form method="post" th:action="@{savemeuble}">
+                <div class="form-group">
+                    <label>Nom Meuble</label>
+                    <input type="text" name="nommeuble" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label>Prix</label>
+                    <input type="number" step="0.01" name="prixmeuble" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label>Date Création</label>
+                    <input type="date" name="date" class="form-control"/>
+                </div>
+                <button type="submit" class="btn btn-success">Enregistrer</button>
+                <a th:href="@{listeMeubles}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

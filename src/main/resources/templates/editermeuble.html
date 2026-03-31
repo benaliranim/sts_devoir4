@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Modifier un Meuble</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
+</head>
+<body>
+<div th:replace="template"></div>
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">Modifier un Meuble</div>
+        <div class="card-body">
+            <form method="post" th:action="@{updatemeuble}">
+                <input type="hidden" name="idmeuble" th:value="${meuble.idmeuble}"/>
+                <div class="form-group">
+                    <label>Nom Meuble</label>
+                    <input type="text" name="nommeuble" th:value="${meuble.nommeuble}" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label>Prix</label>
+                    <input type="number" step="0.01" name="prixmeuble" th:value="${meuble.prixmeuble}" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label>Date Création</label>
+                    <input type="date" name="date" th:value="${#dates.format(meuble.dateCreation, 'yyyy-MM-dd')}" class="form-control"/>
+                </div>
+                <button type="submit" class="btn btn-warning">Modifier</button>
+                <a th:href="@{listeMeubles}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
